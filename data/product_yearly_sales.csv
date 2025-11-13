@@ -1,0 +1,433 @@
+Product_Name,Category,Brand,Year,Yearly_Sales
+Apple Charger,Charger,Apple,2020,1945
+Apple Charger,Charger,Apple,2021,8264
+Apple Charger,Charger,Apple,2022,1785
+Apple Charger,Charger,Apple,2023,7584
+Apple Charger,Charger,Apple,2024,0
+Apple Charger,Charger,Apple,2025,16948
+Apple Headphones,Headphones,Apple,2021,389486
+Apple Headphones,Headphones,Apple,2023,1022
+Apple Headphones,Headphones,Apple,2024,11991
+Apple Headphones,Headphones,Apple,2025,110670
+Apple Phone Case,Phone Case,Apple,2020,40912
+Apple Phone Case,Phone Case,Apple,2022,977
+Apple Phone Case,Phone Case,Apple,2023,1444
+Apple Phone Case,Phone Case,Apple,2025,1884
+Apple Power Bank,Power Bank,Apple,2020,22744
+Apple Power Bank,Power Bank,Apple,2022,4100
+Apple Power Bank,Power Bank,Apple,2023,71755
+Apple Power Bank,Power Bank,Apple,2024,16074
+Apple Screen Protector,Screen Protector,Apple,2020,13017
+Apple Screen Protector,Screen Protector,Apple,2021,6349
+Apple Screen Protector,Screen Protector,Apple,2022,572
+Apple Screen Protector,Screen Protector,Apple,2023,16570
+Apple Screen Protector,Screen Protector,Apple,2025,6264
+Apple Smartphone,Smartphone,Apple,2020,1167264
+Apple Smartphone,Smartphone,Apple,2021,953204
+Apple Smartphone,Smartphone,Apple,2022,355666
+Apple Smartphone,Smartphone,Apple,2024,0
+Apple Smartphone,Smartphone,Apple,2025,159194
+Apple Smartwatch,Smartwatch,Apple,2021,304554
+Apple Smartwatch,Smartwatch,Apple,2022,440892
+Apple Smartwatch,Smartwatch,Apple,2024,76140
+Apple Smartwatch,Smartwatch,Apple,2025,4881
+Apple USB Cable,USB Cable,Apple,2020,7744
+Apple USB Cable,USB Cable,Apple,2021,7600
+Apple USB Cable,USB Cable,Apple,2022,4928
+Apple USB Cable,USB Cable,Apple,2023,1102
+Boat Charger,Charger,Boat,2021,1305
+Boat Charger,Charger,Boat,2023,8652
+Boat Charger,Charger,Boat,2024,22206
+Boat Charger,Charger,Boat,2025,0
+Boat Headphones,Headphones,Boat,2020,374920
+Boat Headphones,Headphones,Boat,2021,49401
+Boat Headphones,Headphones,Boat,2023,19541
+Boat Headphones,Headphones,Boat,2024,9992
+Boat Headphones,Headphones,Boat,2025,68949
+Boat Phone Case,Phone Case,Boat,2023,35453
+Boat Phone Case,Phone Case,Boat,2024,18096
+Boat Phone Case,Phone Case,Boat,2025,3924
+Boat Power Bank,Power Bank,Boat,2020,30428
+Boat Power Bank,Power Bank,Boat,2021,65669
+Boat Power Bank,Power Bank,Boat,2022,730
+Boat Power Bank,Power Bank,Boat,2024,15300
+Boat Power Bank,Power Bank,Boat,2025,27510
+Boat Screen Protector,Screen Protector,Boat,2020,796
+Boat Screen Protector,Screen Protector,Boat,2022,6111
+Boat Screen Protector,Screen Protector,Boat,2023,25943
+Boat Screen Protector,Screen Protector,Boat,2024,0
+Boat Screen Protector,Screen Protector,Boat,2025,612
+Boat Smartphone,Smartphone,Boat,2020,264404
+Boat Smartphone,Smartphone,Boat,2024,0
+Boat Smartphone,Smartphone,Boat,2025,69452
+Boat Smartwatch,Smartwatch,Boat,2020,84935
+Boat Smartwatch,Smartwatch,Boat,2021,60590
+Boat Smartwatch,Smartwatch,Boat,2024,43680
+Boat Smartwatch,Smartwatch,Boat,2025,5668
+Boat USB Cable,USB Cable,Boat,2021,1178
+Boat USB Cable,USB Cable,Boat,2022,810
+Boat USB Cable,USB Cable,Boat,2023,5130
+Boat USB Cable,USB Cable,Boat,2024,4105
+Boat USB Cable,USB Cable,Boat,2025,3700
+JBL Charger,Charger,JBL,2020,24816
+JBL Charger,Charger,JBL,2021,4580
+JBL Charger,Charger,JBL,2022,5577
+JBL Charger,Charger,JBL,2023,9460
+JBL Charger,Charger,JBL,2024,24945
+JBL Headphones,Headphones,JBL,2022,52290
+JBL Headphones,Headphones,JBL,2023,131232
+JBL Headphones,Headphones,JBL,2024,64540
+JBL Headphones,Headphones,JBL,2025,64029
+JBL Phone Case,Phone Case,JBL,2020,3216
+JBL Phone Case,Phone Case,JBL,2021,10163
+JBL Phone Case,Phone Case,JBL,2022,26147
+JBL Phone Case,Phone Case,JBL,2025,50287
+JBL Power Bank,Power Bank,JBL,2021,179272
+JBL Power Bank,Power Bank,JBL,2022,12452
+JBL Power Bank,Power Bank,JBL,2024,5752
+JBL Power Bank,Power Bank,JBL,2025,54432
+JBL Screen Protector,Screen Protector,JBL,2020,671
+JBL Screen Protector,Screen Protector,JBL,2021,764
+JBL Screen Protector,Screen Protector,JBL,2022,1376
+JBL Screen Protector,Screen Protector,JBL,2023,8792
+JBL Screen Protector,Screen Protector,JBL,2024,0
+JBL Screen Protector,Screen Protector,JBL,2025,21780
+JBL Smartphone,Smartphone,JBL,2020,503538
+JBL Smartphone,Smartphone,JBL,2021,70480
+JBL Smartphone,Smartphone,JBL,2022,1357867
+JBL Smartphone,Smartphone,JBL,2023,2082125
+JBL Smartphone,Smartphone,JBL,2024,11081
+JBL Smartphone,Smartphone,JBL,2025,0
+JBL Smartwatch,Smartwatch,JBL,2020,468798
+JBL Smartwatch,Smartwatch,JBL,2021,425902
+JBL Smartwatch,Smartwatch,JBL,2022,131157
+JBL Smartwatch,Smartwatch,JBL,2024,252165
+JBL Smartwatch,Smartwatch,JBL,2025,413494
+JBL USB Cable,USB Cable,JBL,2021,7348
+JBL USB Cable,USB Cable,JBL,2022,1622
+JBL USB Cable,USB Cable,JBL,2023,3250
+JBL USB Cable,USB Cable,JBL,2024,5062
+JBL USB Cable,USB Cable,JBL,2025,0
+Mi Charger,Charger,Mi,2021,17017
+Mi Charger,Charger,Mi,2024,3834
+Mi Charger,Charger,Mi,2025,2792
+Mi Headphones,Headphones,Mi,2020,305452
+Mi Headphones,Headphones,Mi,2022,40245
+Mi Headphones,Headphones,Mi,2023,83201
+Mi Headphones,Headphones,Mi,2024,48870
+Mi Headphones,Headphones,Mi,2025,44538
+Mi Phone Case,Phone Case,Mi,2020,35785
+Mi Phone Case,Phone Case,Mi,2023,1336
+Mi Phone Case,Phone Case,Mi,2024,0
+Mi Phone Case,Phone Case,Mi,2025,2955
+Mi Power Bank,Power Bank,Mi,2020,40208
+Mi Power Bank,Power Bank,Mi,2021,15134
+Mi Power Bank,Power Bank,Mi,2022,102414
+Mi Power Bank,Power Bank,Mi,2023,96335
+Mi Power Bank,Power Bank,Mi,2024,132027
+Mi Power Bank,Power Bank,Mi,2025,84340
+Mi Screen Protector,Screen Protector,Mi,2023,3210
+Mi Screen Protector,Screen Protector,Mi,2024,8951
+Mi Screen Protector,Screen Protector,Mi,2025,1554
+Mi Smartphone,Smartphone,Mi,2021,45106
+Mi Smartphone,Smartphone,Mi,2022,1208318
+Mi Smartphone,Smartphone,Mi,2023,446932
+Mi Smartphone,Smartphone,Mi,2024,688315
+Mi Smartwatch,Smartwatch,Mi,2022,64565
+Mi Smartwatch,Smartwatch,Mi,2023,171048
+Mi Smartwatch,Smartwatch,Mi,2024,148632
+Mi USB Cable,USB Cable,Mi,2021,4549
+Mi USB Cable,USB Cable,Mi,2022,14904
+Mi USB Cable,USB Cable,Mi,2025,0
+OnePlus Charger,Charger,OnePlus,2021,23674
+OnePlus Charger,Charger,OnePlus,2022,13088
+OnePlus Charger,Charger,OnePlus,2023,52845
+OnePlus Charger,Charger,OnePlus,2024,10659
+OnePlus Headphones,Headphones,OnePlus,2020,282046
+OnePlus Headphones,Headphones,OnePlus,2021,15764
+OnePlus Headphones,Headphones,OnePlus,2024,1403
+OnePlus Phone Case,Phone Case,OnePlus,2020,11030
+OnePlus Phone Case,Phone Case,OnePlus,2022,2550
+OnePlus Phone Case,Phone Case,OnePlus,2023,3795
+OnePlus Phone Case,Phone Case,OnePlus,2024,41090
+OnePlus Phone Case,Phone Case,OnePlus,2025,0
+OnePlus Power Bank,Power Bank,OnePlus,2020,71610
+OnePlus Power Bank,Power Bank,OnePlus,2021,22600
+OnePlus Power Bank,Power Bank,OnePlus,2022,4467
+OnePlus Power Bank,Power Bank,OnePlus,2023,32383
+OnePlus Power Bank,Power Bank,OnePlus,2024,138827
+OnePlus Power Bank,Power Bank,OnePlus,2025,20507
+OnePlus Screen Protector,Screen Protector,OnePlus,2020,4074
+OnePlus Screen Protector,Screen Protector,OnePlus,2021,3412
+OnePlus Screen Protector,Screen Protector,OnePlus,2022,1714
+OnePlus Screen Protector,Screen Protector,OnePlus,2025,12192
+OnePlus Smartphone,Smartphone,OnePlus,2020,1221291
+OnePlus Smartphone,Smartphone,OnePlus,2021,554754
+OnePlus Smartphone,Smartphone,OnePlus,2022,1053700
+OnePlus Smartphone,Smartphone,OnePlus,2023,155404
+OnePlus Smartphone,Smartphone,OnePlus,2025,0
+OnePlus Smartwatch,Smartwatch,OnePlus,2020,217800
+OnePlus Smartwatch,Smartwatch,OnePlus,2021,8738
+OnePlus Smartwatch,Smartwatch,OnePlus,2022,121914
+OnePlus Smartwatch,Smartwatch,OnePlus,2023,426240
+OnePlus USB Cable,USB Cable,OnePlus,2020,2628
+OnePlus USB Cable,USB Cable,OnePlus,2021,12634
+OnePlus USB Cable,USB Cable,OnePlus,2022,9367
+OnePlus USB Cable,USB Cable,OnePlus,2023,3552
+OnePlus USB Cable,USB Cable,OnePlus,2024,810
+OnePlus USB Cable,USB Cable,OnePlus,2025,0
+Oppo Charger,Charger,Oppo,2020,16706
+Oppo Charger,Charger,Oppo,2021,24991
+Oppo Charger,Charger,Oppo,2022,10896
+Oppo Charger,Charger,Oppo,2024,4876
+Oppo Headphones,Headphones,Oppo,2020,48552
+Oppo Headphones,Headphones,Oppo,2021,309146
+Oppo Headphones,Headphones,Oppo,2022,79668
+Oppo Headphones,Headphones,Oppo,2023,343110
+Oppo Phone Case,Phone Case,Oppo,2020,11980
+Oppo Phone Case,Phone Case,Oppo,2021,3710
+Oppo Phone Case,Phone Case,Oppo,2022,22688
+Oppo Phone Case,Phone Case,Oppo,2024,0
+Oppo Power Bank,Power Bank,Oppo,2020,29172
+Oppo Power Bank,Power Bank,Oppo,2021,10866
+Oppo Power Bank,Power Bank,Oppo,2022,30899
+Oppo Power Bank,Power Bank,Oppo,2023,12936
+Oppo Power Bank,Power Bank,Oppo,2024,10269
+Oppo Power Bank,Power Bank,Oppo,2025,18105
+Oppo Screen Protector,Screen Protector,Oppo,2021,1788
+Oppo Screen Protector,Screen Protector,Oppo,2022,675
+Oppo Screen Protector,Screen Protector,Oppo,2023,2436
+Oppo Screen Protector,Screen Protector,Oppo,2024,1425
+Oppo Screen Protector,Screen Protector,Oppo,2025,1200
+Oppo Smartphone,Smartphone,Oppo,2020,8993
+Oppo Smartphone,Smartphone,Oppo,2024,812367
+Oppo Smartphone,Smartphone,Oppo,2025,837166
+Oppo Smartwatch,Smartwatch,Oppo,2020,69047
+Oppo Smartwatch,Smartwatch,Oppo,2021,155225
+Oppo Smartwatch,Smartwatch,Oppo,2022,318429
+Oppo Smartwatch,Smartwatch,Oppo,2023,272294
+Oppo Smartwatch,Smartwatch,Oppo,2025,532728
+Oppo USB Cable,USB Cable,Oppo,2021,574
+Oppo USB Cable,USB Cable,Oppo,2022,12222
+Oppo USB Cable,USB Cable,Oppo,2023,1929
+Oppo USB Cable,USB Cable,Oppo,2024,2100
+Oppo USB Cable,USB Cable,Oppo,2025,0
+Portronics Charger,Charger,Portronics,2021,23968
+Portronics Charger,Charger,Portronics,2022,26605
+Portronics Charger,Charger,Portronics,2024,27225
+Portronics Headphones,Headphones,Portronics,2020,264190
+Portronics Headphones,Headphones,Portronics,2021,639492
+Portronics Headphones,Headphones,Portronics,2024,22194
+Portronics Phone Case,Phone Case,Portronics,2020,16727
+Portronics Phone Case,Phone Case,Portronics,2021,21028
+Portronics Phone Case,Phone Case,Portronics,2022,8280
+Portronics Phone Case,Phone Case,Portronics,2023,7190
+Portronics Phone Case,Phone Case,Portronics,2024,4175
+Portronics Power Bank,Power Bank,Portronics,2020,10115
+Portronics Power Bank,Power Bank,Portronics,2021,101239
+Portronics Power Bank,Power Bank,Portronics,2023,78736
+Portronics Power Bank,Power Bank,Portronics,2024,21009
+Portronics Screen Protector,Screen Protector,Portronics,2021,7665
+Portronics Screen Protector,Screen Protector,Portronics,2022,35595
+Portronics Screen Protector,Screen Protector,Portronics,2023,1756
+Portronics Smartphone,Smartphone,Portronics,2020,514270
+Portronics Smartphone,Smartphone,Portronics,2021,1466208
+Portronics Smartphone,Smartphone,Portronics,2024,655905
+Portronics Smartwatch,Smartwatch,Portronics,2020,291008
+Portronics Smartwatch,Smartwatch,Portronics,2021,349788
+Portronics Smartwatch,Smartwatch,Portronics,2023,41710
+Portronics Smartwatch,Smartwatch,Portronics,2024,92988
+Portronics Smartwatch,Smartwatch,Portronics,2025,0
+Portronics USB Cable,USB Cable,Portronics,2020,9728
+Portronics USB Cable,USB Cable,Portronics,2021,10752
+Portronics USB Cable,USB Cable,Portronics,2022,5067
+Portronics USB Cable,USB Cable,Portronics,2023,22961
+Portronics USB Cable,USB Cable,Portronics,2024,10620
+Portronics USB Cable,USB Cable,Portronics,2025,8330
+Realme Charger,Charger,Realme,2020,17070
+Realme Charger,Charger,Realme,2021,27553
+Realme Charger,Charger,Realme,2022,30846
+Realme Charger,Charger,Realme,2024,1650
+Realme Charger,Charger,Realme,2025,21010
+Realme Headphones,Headphones,Realme,2021,488768
+Realme Headphones,Headphones,Realme,2022,33904
+Realme Headphones,Headphones,Realme,2023,3920
+Realme Headphones,Headphones,Realme,2024,209140
+Realme Headphones,Headphones,Realme,2025,51392
+Realme Phone Case,Phone Case,Realme,2020,2512
+Realme Phone Case,Phone Case,Realme,2022,976
+Realme Phone Case,Phone Case,Realme,2023,1161
+Realme Phone Case,Phone Case,Realme,2024,0
+Realme Power Bank,Power Bank,Realme,2020,4388
+Realme Power Bank,Power Bank,Realme,2021,2814
+Realme Power Bank,Power Bank,Realme,2022,20960
+Realme Power Bank,Power Bank,Realme,2024,65130
+Realme Power Bank,Power Bank,Realme,2025,90055
+Realme Screen Protector,Screen Protector,Realme,2020,11872
+Realme Screen Protector,Screen Protector,Realme,2021,7959
+Realme Screen Protector,Screen Protector,Realme,2022,19891
+Realme Smartphone,Smartphone,Realme,2020,633880
+Realme Smartphone,Smartphone,Realme,2021,140772
+Realme Smartphone,Smartphone,Realme,2023,180252
+Realme Smartphone,Smartphone,Realme,2024,21252
+Realme Smartwatch,Smartwatch,Realme,2020,464085
+Realme Smartwatch,Smartwatch,Realme,2021,230490
+Realme Smartwatch,Smartwatch,Realme,2022,59909
+Realme Smartwatch,Smartwatch,Realme,2025,5495
+Realme USB Cable,USB Cable,Realme,2021,645
+Realme USB Cable,USB Cable,Realme,2022,6490
+Realme USB Cable,USB Cable,Realme,2023,2902
+Realme USB Cable,USB Cable,Realme,2024,8902
+Realme USB Cable,USB Cable,Realme,2025,12454
+Redmi Charger,Charger,Redmi,2020,1338
+Redmi Charger,Charger,Redmi,2021,32143
+Redmi Charger,Charger,Redmi,2022,25175
+Redmi Charger,Charger,Redmi,2023,12257
+Redmi Charger,Charger,Redmi,2024,4290
+Redmi Headphones,Headphones,Redmi,2020,44330
+Redmi Headphones,Headphones,Redmi,2021,547594
+Redmi Headphones,Headphones,Redmi,2022,133496
+Redmi Headphones,Headphones,Redmi,2023,160589
+Redmi Headphones,Headphones,Redmi,2025,197154
+Redmi Phone Case,Phone Case,Redmi,2021,4256
+Redmi Phone Case,Phone Case,Redmi,2022,13878
+Redmi Phone Case,Phone Case,Redmi,2023,19944
+Redmi Phone Case,Phone Case,Redmi,2024,1501
+Redmi Power Bank,Power Bank,Redmi,2020,80781
+Redmi Power Bank,Power Bank,Redmi,2021,43568
+Redmi Power Bank,Power Bank,Redmi,2022,15156
+Redmi Power Bank,Power Bank,Redmi,2023,7716
+Redmi Power Bank,Power Bank,Redmi,2024,14322
+Redmi Power Bank,Power Bank,Redmi,2025,109120
+Redmi Screen Protector,Screen Protector,Redmi,2020,6751
+Redmi Screen Protector,Screen Protector,Redmi,2021,10365
+Redmi Screen Protector,Screen Protector,Redmi,2022,39584
+Redmi Screen Protector,Screen Protector,Redmi,2024,2541
+Redmi Screen Protector,Screen Protector,Redmi,2025,6615
+Redmi Smartphone,Smartphone,Redmi,2020,1117640
+Redmi Smartphone,Smartphone,Redmi,2021,65430
+Redmi Smartphone,Smartphone,Redmi,2022,263551
+Redmi Smartphone,Smartphone,Redmi,2023,447117
+Redmi Smartphone,Smartphone,Redmi,2024,28536
+Redmi Smartphone,Smartphone,Redmi,2025,0
+Redmi Smartwatch,Smartwatch,Redmi,2020,77181
+Redmi Smartwatch,Smartwatch,Redmi,2021,126882
+Redmi Smartwatch,Smartwatch,Redmi,2022,404565
+Redmi Smartwatch,Smartwatch,Redmi,2023,479832
+Redmi Smartwatch,Smartwatch,Redmi,2024,37575
+Redmi Smartwatch,Smartwatch,Redmi,2025,92260
+Redmi USB Cable,USB Cable,Redmi,2020,13461
+Redmi USB Cable,USB Cable,Redmi,2022,6477
+Redmi USB Cable,USB Cable,Redmi,2023,2729
+Redmi USB Cable,USB Cable,Redmi,2024,1920
+Redmi USB Cable,USB Cable,Redmi,2025,3690
+Samsung Charger,Charger,Samsung,2020,8008
+Samsung Charger,Charger,Samsung,2023,37033
+Samsung Charger,Charger,Samsung,2024,12841
+Samsung Headphones,Headphones,Samsung,2020,15180
+Samsung Headphones,Headphones,Samsung,2022,624302
+Samsung Headphones,Headphones,Samsung,2023,292992
+Samsung Headphones,Headphones,Samsung,2024,0
+Samsung Headphones,Headphones,Samsung,2025,73785
+Samsung Phone Case,Phone Case,Samsung,2020,4389
+Samsung Phone Case,Phone Case,Samsung,2022,26603
+Samsung Phone Case,Phone Case,Samsung,2023,512
+Samsung Phone Case,Phone Case,Samsung,2024,1609
+Samsung Phone Case,Phone Case,Samsung,2025,44064
+Samsung Power Bank,Power Bank,Samsung,2020,91781
+Samsung Power Bank,Power Bank,Samsung,2021,30079
+Samsung Power Bank,Power Bank,Samsung,2024,27013
+Samsung Power Bank,Power Bank,Samsung,2025,14632
+Samsung Screen Protector,Screen Protector,Samsung,2020,3642
+Samsung Screen Protector,Screen Protector,Samsung,2021,984
+Samsung Screen Protector,Screen Protector,Samsung,2022,4433
+Samsung Screen Protector,Screen Protector,Samsung,2023,1127
+Samsung Screen Protector,Screen Protector,Samsung,2024,11024
+Samsung Smartphone,Smartphone,Samsung,2020,109142
+Samsung Smartphone,Smartphone,Samsung,2021,222241
+Samsung Smartphone,Smartphone,Samsung,2022,833566
+Samsung Smartphone,Smartphone,Samsung,2023,7954
+Samsung Smartphone,Smartphone,Samsung,2024,211518
+Samsung Smartwatch,Smartwatch,Samsung,2020,40222
+Samsung Smartwatch,Smartwatch,Samsung,2024,42014
+Samsung Smartwatch,Smartwatch,Samsung,2025,57696
+Samsung USB Cable,USB Cable,Samsung,2020,1990
+Samsung USB Cable,USB Cable,Samsung,2021,18750
+Samsung USB Cable,USB Cable,Samsung,2022,25588
+Samsung USB Cable,USB Cable,Samsung,2023,1176
+Samsung USB Cable,USB Cable,Samsung,2024,2400
+Samsung USB Cable,USB Cable,Samsung,2025,0
+Sony Charger,Charger,Sony,2020,666
+Sony Charger,Charger,Sony,2021,4980
+Sony Charger,Charger,Sony,2022,7440
+Sony Charger,Charger,Sony,2023,2727
+Sony Headphones,Headphones,Sony,2020,122519
+Sony Headphones,Headphones,Sony,2021,224748
+Sony Headphones,Headphones,Sony,2023,144108
+Sony Headphones,Headphones,Sony,2025,1092
+Sony Phone Case,Phone Case,Sony,2020,14116
+Sony Phone Case,Phone Case,Sony,2022,919
+Sony Phone Case,Phone Case,Sony,2023,3175
+Sony Phone Case,Phone Case,Sony,2024,2307
+Sony Phone Case,Phone Case,Sony,2025,0
+Sony Power Bank,Power Bank,Sony,2020,10175
+Sony Power Bank,Power Bank,Sony,2021,24512
+Sony Power Bank,Power Bank,Sony,2022,64488
+Sony Power Bank,Power Bank,Sony,2023,9748
+Sony Power Bank,Power Bank,Sony,2024,47796
+Sony Power Bank,Power Bank,Sony,2025,13330
+Sony Screen Protector,Screen Protector,Sony,2020,2588
+Sony Screen Protector,Screen Protector,Sony,2021,4092
+Sony Screen Protector,Screen Protector,Sony,2022,8482
+Sony Screen Protector,Screen Protector,Sony,2024,13338
+Sony Smartphone,Smartphone,Sony,2020,1085670
+Sony Smartphone,Smartphone,Sony,2022,240314
+Sony Smartphone,Smartphone,Sony,2024,2654313
+Sony Smartphone,Smartphone,Sony,2025,0
+Sony Smartwatch,Smartwatch,Sony,2020,86263
+Sony Smartwatch,Smartwatch,Sony,2021,88704
+Sony Smartwatch,Smartwatch,Sony,2022,289956
+Sony Smartwatch,Smartwatch,Sony,2023,41958
+Sony Smartwatch,Smartwatch,Sony,2024,120567
+Sony Smartwatch,Smartwatch,Sony,2025,30748
+Sony USB Cable,USB Cable,Sony,2020,369
+Sony USB Cable,USB Cable,Sony,2022,13383
+Sony USB Cable,USB Cable,Sony,2023,1920
+Sony USB Cable,USB Cable,Sony,2025,13802
+Vivo Charger,Charger,Vivo,2020,15780
+Vivo Charger,Charger,Vivo,2021,2614
+Vivo Charger,Charger,Vivo,2022,1329
+Vivo Charger,Charger,Vivo,2023,1285
+Vivo Charger,Charger,Vivo,2024,13903
+Vivo Charger,Charger,Vivo,2025,356
+Vivo Headphones,Headphones,Vivo,2020,109552
+Vivo Headphones,Headphones,Vivo,2021,712683
+Vivo Headphones,Headphones,Vivo,2023,131692
+Vivo Headphones,Headphones,Vivo,2024,0
+Vivo Headphones,Headphones,Vivo,2025,0
+Vivo Phone Case,Phone Case,Vivo,2020,8170
+Vivo Phone Case,Phone Case,Vivo,2021,50858
+Vivo Phone Case,Phone Case,Vivo,2022,282
+Vivo Phone Case,Phone Case,Vivo,2024,1704
+Vivo Phone Case,Phone Case,Vivo,2025,6106
+Vivo Power Bank,Power Bank,Vivo,2020,176792
+Vivo Power Bank,Power Bank,Vivo,2021,13496
+Vivo Power Bank,Power Bank,Vivo,2022,11416
+Vivo Power Bank,Power Bank,Vivo,2024,0
+Vivo Power Bank,Power Bank,Vivo,2025,6454
+Vivo Screen Protector,Screen Protector,Vivo,2020,14278
+Vivo Screen Protector,Screen Protector,Vivo,2021,8868
+Vivo Screen Protector,Screen Protector,Vivo,2022,9879
+Vivo Screen Protector,Screen Protector,Vivo,2023,15210
+Vivo Screen Protector,Screen Protector,Vivo,2025,11050
+Vivo Smartphone,Smartphone,Vivo,2021,259419
+Vivo Smartphone,Smartphone,Vivo,2022,184236
+Vivo Smartphone,Smartphone,Vivo,2023,4815536
+Vivo Smartwatch,Smartwatch,Vivo,2021,17928
+Vivo Smartwatch,Smartwatch,Vivo,2022,330884
+Vivo Smartwatch,Smartwatch,Vivo,2023,240512
+Vivo Smartwatch,Smartwatch,Vivo,2024,0
+Vivo Smartwatch,Smartwatch,Vivo,2025,135518
+Vivo USB Cable,USB Cable,Vivo,2020,3450
+Vivo USB Cable,USB Cable,Vivo,2021,8360
+Vivo USB Cable,USB Cable,Vivo,2023,15507
