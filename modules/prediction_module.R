@@ -1,7 +1,5 @@
 # ============================================================
-# modules/prediction_module.R
-# ------------------------------------------------------------
-# Handles: LSTM-based Monthly Sales Forecast Visualization
+# modules/prediction_module.R — FINAL VERSION (2-Feature LSTM)
 # ============================================================
 
 library(shiny)
@@ -12,28 +10,25 @@ library(lubridate)
 library(keras3)
 library(here)
 
-# ---- UI ----
+# UI -------------------------------------------------------------------------
 predictionUI <- function(id) {
   ns <- NS(id)
   
   tagList(
     fluidPage(
-      titlePanel(div("📈 Sales Forecast Prediction", 
+      titlePanel(div("🔮 Sales Forecast Prediction (LSTM + Month Feature)", 
                      style = "font-weight:bold; text-align:center; font-size:22px;")),
       
       sidebarLayout(
         sidebarPanel(
-          numericInput(ns("years_ahead"), "Years Ahead:", 
-                       value = 1, min = 0, max = 5, step = 1),
-          
-          numericInput(ns("months_ahead"), "Months Ahead:", 
-                       value = 0, min = 0, max = 11, step = 1),
+          numericInput(ns("years_ahead"), "Years Ahead:", value = 1, min = 0, max = 5),
+          numericInput(ns("months_ahead"), "Months Ahead:", value = 0, min = 0, max = 11),
           
           actionButton(ns("predict_btn"), "Run Forecast", 
                        class = "btn btn-primary", style = "width:100%;"),
           
           br(), br(),
-          helpText("🔍 Predict future sales based on past monthly performance using an LSTM model.")
+          helpText("💡 Predict future sales using a trained 2-feature LSTM model.")
         ),
         
         mainPanel(
@@ -46,128 +41,127 @@ predictionUI <- function(id) {
   )
 }
 
-# ---- SERVER ----
+# SERVER ---------------------------------------------------------------------
 predictionServer <- function(id) {
   moduleServer(id, function(input, output, session) {
     ns <- session$ns
     
-    # Import helper functions
     source("3_forecast_helper.R", local = TRUE)
     
-    # ---- Reactive Forecasting ----
+    # =====================================================================
+    # RUN FORECAST
+    # =====================================================================
     forecast_result <- eventReactive(input$predict_btn, {
       isolate({
-        months_ahead <- input$months_ahead + (input$years_ahead * 12)
         
-        # --- Load model/scaler paths ---
-        model_path <- here("models", "lstm_model_total_sales.keras")
-        scaler_path <- here("models", "scaler_total_sales.rds")
-        data_path   <- here("data", "total_sales_per_month.csv")
+        steps <- input$years_ahead * 12 + input$months_ahead
         
-        # --- Validation checks ---
-        if (!file.exists(model_path) || !file.exists(scaler_path)) {
-          showModal(modalDialog(
-            title = "❌ Missing Model Files",
-            "Please ensure both 'lstm_model_total_sales.keras' and 'scaler_total_sales.rds' exist inside the 'models' folder.",
-            easyClose = TRUE, footer = NULL
-          ))
-          return(NULL)
-        }
+        data_path <- here("data", "total_sales_per_month.csv")
         
         if (!file.exists(data_path)) {
           showModal(modalDialog(
-            title = "❌ Missing Data File",
-            "The file 'total_sales_per_month.csv' is missing. Please run '1_prep_data.R' first.",
-            easyClose = TRUE, footer = NULL
+            title = "❌ Missing File",
+            "The file total_sales_per_month.csv is missing.",
+            easyClose = TRUE
           ))
           return(NULL)
         }
         
-        # --- Load model/scaler ---
-        model <- load_model(model_path)
-        scaler <- readRDS(scaler_path)
-        scale_func <- function(x) (x - scaler$mean) / scaler$sd
-        inv_scale_func <- function(x) x * scaler$sd + scaler$mean
-        
-        # --- Load and prepare data ---
+        # ---------------------------------------------------------
+        # Load Actual Monthly Data (YearMonth, Month, Total_Sales)
+        # ---------------------------------------------------------
         df <- read_csv(data_path, show_col_types = FALSE)
-        colnames(df) <- c("Date", "Total_Sales")
-        df <- df %>% arrange(Date)
         
-        scaled <- scale_func(df$Total_Sales)
-        lookback <- 12
-        last_seq <- tail(scaled, lookback)
+        names(df)[1:3] <- c("YearMonth", "Month", "Total_Sales")
+        df$Date <- as.Date(df$YearMonth, format="%d-%m-%Y")
+        df <- df |> arrange(Date)
         
-        # --- Run LSTM Forecast ---
-        preds <- iterative_forecast(model, last_seq, months_ahead, inv_scale_func)
+        # ---------------------------------------------------------
+        # Call helper to get LSTM forecast
+        # ---------------------------------------------------------
+        future <- forecast_future_sales(steps)
+        future$Type <- "Forecast"
         
-        # --- Prepare forecast output ---
-        last_date <- max(df$Date)
-        future_dates <- seq.Date(from = last_date + months(1), by = "month", length.out = months_ahead)
-        
-        forecast_df <- tibble(
-          Forecast_Month = future_dates,
-          Predicted_Sales = preds,
+        # ---------------------------------------------------------
+        # Add Connection Point between Actual → Forecast
+        # ---------------------------------------------------------
+        connector <- tibble(
+          Forecast_Month = max(df$Date),
+          Predicted_Sales = tail(df$Total_Sales, 1),
           Type = "Forecast"
         )
         
-        actual_df <- df %>%
-          mutate(Type = "Actual", Forecast_Month = Date, Predicted_Sales = Total_Sales)
+        future <- bind_rows(connector, future)
         
-        combined <- bind_rows(actual_df, forecast_df)
+        actual <- df %>%
+          mutate(
+            Forecast_Month = Date,
+            Predicted_Sales = Total_Sales,
+            Type = "Actual"
+          )
         
-        list(combined = combined, forecast_df = forecast_df, df = df)
+        combined <- bind_rows(actual, future)
+        
+        list(
+          df = df,
+          future = future,
+          combined = combined,
+          last_actual = max(df$Date)
+        )
       })
     })
     
-    # ---- Plotly Line Chart ----
+    # =====================================================================
+    # PLOT
+    # =====================================================================
     output$sales_plot <- renderPlotly({
       res <- forecast_result()
       req(res)
       
-      # Guard clause for missing columns
-      if (is.null(res$combined) || !"Predicted_Sales" %in% names(res$combined)) return(NULL)
-      
-      plot_ly(
-        res$combined,
-        x = ~Forecast_Month,
-        y = ~Predicted_Sales,
-        color = ~Type,
-        colors = c("firebrick", "#009688"),  # ✅ color names fixed
-        type = 'scatter',
-        mode = 'lines',
-        line = list(width = 3)
-      ) %>%
+      plot_ly() %>%
+        
+        # Actual Line
+        add_lines(
+          data = res$combined %>% filter(Type == "Actual"),
+          x = ~Forecast_Month, y = ~Predicted_Sales,
+          name = "Actual",
+          line = list(color = "teal", width = 3)
+        ) %>%
+        
+        # Forecast Line (Connected)
+        add_lines(
+          data = res$combined %>% filter(Type == "Forecast"),
+          x = ~Forecast_Month, y = ~Predicted_Sales,
+          name = "Forecast",
+          line = list(color = "firebrick", width = 3)
+        ) %>%
+        
         layout(
-          title = "📊 Forecasted Monthly Sales",
+          title = "📈 Monthly Sales Forecast (Connected LSTM)",
           xaxis = list(title = "Year"),
           yaxis = list(title = "Sales (₹)"),
+          
+          # Vertical line at forecast start
           shapes = list(list(
             type = "line",
-            x0 = max(res$df$Date),
-            x1 = max(res$df$Date),
-            y0 = min(res$combined$Predicted_Sales, na.rm = TRUE),
-            y1 = max(res$combined$Predicted_Sales, na.rm = TRUE),
-            line = list(dash = "dot", color = "gray")
-          )),
-          annotations = list(list(
-            x = max(res$df$Date),
-            y = max(res$df$Total_Sales, na.rm = TRUE),
-            text = "Forecast Start",
-            showarrow = TRUE,
-            arrowhead = 2,
-            ax = 40,
-            ay = -40
+            x0 = res$last_actual, 
+            x1 = res$last_actual,
+            y0 = min(res$combined$Predicted_Sales),
+            y1 = max(res$combined$Predicted_Sales),
+            line = list(dash = "dash", color = "gray")
           ))
         )
     })
     
-    # ---- Forecast Table ----
+    # =====================================================================
+    # FORECAST TABLE
+    # =====================================================================
     output$forecast_table <- renderDT({
       res <- forecast_result()
       req(res)
+      
       datatable(
-        res$forecast_df,
+        res$future,
         options = list(pageLength = 12, autoWidth = TRUE),
         rownames = FALSE
       )

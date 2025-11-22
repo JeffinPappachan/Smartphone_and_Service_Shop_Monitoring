@@ -1,99 +1,100 @@
 # ============================================================
-# 3_forecast_helper.R — Helper Functions for LSTM Forecasting
+# 3_forecast_helper.R — FINAL VERSION (2-Feature LSTM Compatible)
 # ============================================================
 
 library(keras3)
 library(tidyverse)
+library(lubridate)
+library(here)
 
 # ------------------------------------------------------------
-# Function: iterative_forecast
-# Description:
-#   Performs iterative LSTM-based forecasting for a given
-#   number of future steps (e.g., months ahead).
+# Load model + scaler information
 # ------------------------------------------------------------
-iterative_forecast <- function(model, last_sequence, steps_ahead, inv_scale_func) {
-  preds <- numeric(steps_ahead)
-  current_seq <- last_sequence
+load_env <- function() {
+  model <- load_model(here("models", "lstm_model_total_sales.keras"))
+  sc <- readRDS(here("models", "scaler_total_sales.rds"))
   
-  for (i in 1:steps_ahead) {
-    # reshape for model input: [1, lookback, 1]
-    input_array <- array(current_seq, dim = c(1, length(current_seq), 1))
+  list(
+    model = model,
+    mean_sales = sc$mean_sales,
+    sd_sales = sc$sd_sales,
+    lookback = sc$lookback
+  )
+}
+
+# ------------------------------------------------------------
+# Scalers
+# ------------------------------------------------------------
+scale_sales <- function(x, m, s) (x - m) / s
+inv_scale_sales <- function(x, m, s) x * s + m
+
+# Month scaling (fixed)
+scale_month <- function(x) (x - 6.5) / 3.5  
+inv_scale_month <- function(x) (x * 3.5) + 6.5
+
+# ------------------------------------------------------------
+# Main iterative forecasting function
+# ------------------------------------------------------------
+iter_forecast <- function(env, last_sales, last_months, steps) {
+  preds <- numeric(steps)
+  
+  for (i in 1:steps) {
     
-    # predict the next value
-    pred <- model |> predict(input_array)
+    # LSTM expects: array(batch, timesteps, features)
+    X <- array(cbind(last_sales, last_months), dim = c(1, env$lookback, 2))
+    
+    # Predict (scaled)
+    pred_scaled <- env$model |> predict(X)
+    
+    # Convert back to original scale
+    pred <- inv_scale_sales(pred_scaled, env$mean_sales, env$sd_sales)
+    
     preds[i] <- pred
     
-    # slide the window: drop first, append new prediction
-    current_seq <- c(current_seq[-1], pred)
+    # ----------------------------------------------------
+    # Compute next month (cyclic 1 → 12)
+    # ----------------------------------------------------
+    last_month_unscaled <- inv_scale_month(last_months[length(last_months)])
+    next_month <- last_month_unscaled + 1
+    if (next_month > 12) next_month <- 1
+    next_month_scaled <- scale_month(next_month)
+    
+    # Shift sequence
+    last_sales <- c(last_sales[-1], as.numeric(pred_scaled))
+    last_months <- c(last_months[-1], next_month_scaled)
   }
   
-  # convert predictions back to original scale
-  preds_unscaled <- inv_scale_func(preds)
-  return(preds_unscaled)
+  preds
 }
 
 # ------------------------------------------------------------
-# Function: load_forecast_environment
-# Description:
-#   Loads model, scaler, and returns scaling functions.
+# Main forecast entry point (called by prediction module)
 # ------------------------------------------------------------
-load_forecast_environment <- function() {
-  model <- load_model(here::here("models", "lstm_model_total_sales.keras"))
-  scaler <- readRDS(here::here("models", "scaler_total_sales.rds"))
-
+forecast_future_sales <- function(steps = 12) {
   
-  scale_func <- function(x) (x - scaler$mean) / scaler$sd
-  inv_scale_func <- function(x) x * scaler$sd + scaler$mean
+  env <- load_env()
   
-  list(model = model, scale = scale_func, inv_scale = inv_scale_func)
-}
-
-# ------------------------------------------------------------
-# Function: prepare_forecast_input
-# Description:
-#   Prepares the final data input sequence for forecasting.
-# ------------------------------------------------------------
-prepare_forecast_input <- function(data_path = "total_sales_per_month.csv", lookback = 12) {
-  df <- read_csv(data_path, show_col_types = FALSE)
-  colnames(df) <- c("Date", "Total_Sales")
-  df <- df %>% arrange(Date)
+  df <- read_csv(here("data", "total_sales_per_month.csv"), show_col_types = FALSE)
+  names(df)[1:3] <- c("YearMonth", "Month", "Total_Sales")
   
-  # Load scaler and scale data
-  scaler <- readRDS(here("models","scaler_total_sales.rds"))
-  scale_func <- function(x) (x - scaler$mean) / scaler$sd
-  scaled <- scale_func(df$Total_Sales)
+  df$Date <- as.Date(df$YearMonth, format = "%d-%m-%Y")
+  df <- df |> arrange(Date)
   
-  # Get the last 'lookback' months sequence
-  last_seq <- tail(scaled, lookback)
+  # Extract sequences
+  last_sales <- tail(scale_sales(df$Total_Sales, env$mean_sales, env$sd_sales), env$lookback)
+  last_month <- tail(scale_month(df$Month), env$lookback)
   
-  list(df = df, last_seq = last_seq)
-}
-
-# ------------------------------------------------------------
-# Function: forecast_future_sales
-# Description:
-#   Full pipeline for forecasting future sales.
-# ------------------------------------------------------------
-forecast_future_sales <- function(months_ahead = 12) {
-  env <- load_forecast_environment()
-  input_data <- prepare_forecast_input()
+  # Predict multiple future months
+  preds <- iter_forecast(env, last_sales, last_month, steps)
   
-  preds <- iterative_forecast(
-    env$model,
-    input_data$last_seq,
-    steps_ahead = months_ahead,
-    inv_scale_func = env$inv_scale
+  future_dates <- seq.Date(
+    from = max(df$Date) %m+% months(1),
+    by = "month",
+    length.out = steps
   )
   
-  last_date <- max(input_data$df$Date)
-  future_dates <- seq.Date(from = last_date + 30, by = "month", length.out = months_ahead)
-  
-  tibble(Forecast_Month = future_dates, Predicted_Sales = preds)
+  tibble(
+    Forecast_Month = future_dates,
+    Predicted_Sales = preds
+  )
 }
-
-# ------------------------------------------------------------
-# Example Usage (test outside Shiny)
-# ------------------------------------------------------------
-# test_forecast <- forecast_future_sales(12)
-# print(test_forecast)
-# ------------------------------------------------------------

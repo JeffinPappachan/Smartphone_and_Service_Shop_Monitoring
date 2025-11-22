@@ -1,59 +1,59 @@
 # ============================================================
-# 2_train_total_sales_lstm.R — Train LSTM for Total Monthly Sales Forecast
+# 2_train_total_sales_lstm.R — Train 2-Feature LSTM
 # ============================================================
 
 library(tidyverse)
 library(keras3)
 library(here)
 
-# === Step 1: Load the prepared monthly dataset ===
-data_path <- here("data", "total_sales_per_month.csv")
+df <- read_csv(here("data", "total_sales_per_month.csv"))
+colnames(df) <- c("Date", "Month", "Total_Sales")
+df$Date <- as.Date(df$Date)
 
-if (!file.exists(data_path)) {
-  stop("❌ total_sales_per_month.csv not found in 'data' folder. Run 1_prep_data.R first.")
-}
-
-df <- read_csv(data_path, show_col_types = FALSE)
-
-# Rename columns for clarity
-colnames(df) <- c("Date", "Total_Sales")
 df <- df %>% arrange(Date)
 
-# === Step 2: Scale the data (Z-score normalization) ===
-meanv <- mean(df$Total_Sales)
-sdv <- sd(df$Total_Sales)
+# Scaling numeric variables
+mean_sales <- mean(df$Total_Sales)
+sd_sales <- sd(df$Total_Sales)
 
-scale <- function(x) (x - meanv) / sdv
-inv_scale <- function(x) x * sdv + meanv
+scale_sales <- function(x) (x - mean_sales) / sd_sales
+scale_month <- function(x) (x - 6.5) / 3.5      # scale month 1–12
 
-scaled <- scale(df$Total_Sales)
+scaled_sales <- scale_sales(df$Total_Sales)
+scaled_month <- scale_month(df$Month)
 
-# === Step 3: Create sequences for supervised learning ===
-# Each input sequence (lookback months) predicts the next month's sales
-lookback <- 12  # 12 months (1 year)
+# Create multi-feature sequences
+lookback <- 12
 
-create_sequences <- function(x, lookback) {
+create_sequences <- function(sales, month, lookback) {
   X <- list(); y <- list()
-  for (i in 1:(length(x) - lookback)) {
-    X[[i]] <- x[i:(i + lookback - 1)]
-    y[[i]] <- x[i + lookback]
+  
+  for (i in 1:(length(sales) - lookback)) {
+    X[[i]] <- cbind(
+      sales[i:(i+lookback-1)],
+      month[i:(i+lookback-1)]
+    )
+    y[[i]] <- sales[i + lookback]
   }
+  
   list(
-    X = array(unlist(X), dim = c(length(X), lookback, 1)),
-    y = array(unlist(y), dim = c(length(y), 1))
+    X = array(unlist(X), dim = c(length(X), lookback, 2)),
+    y = array(unlist(y), dim = c(length(X), 1))
   )
 }
 
-seqs <- create_sequences(scaled, lookback)
-X <- seqs$X; y <- seqs$y
+seqs <- create_sequences(scaled_sales, scaled_month, lookback)
+X <- seqs$X ; y <- seqs$y
 
-# === Step 4: Split into training and validation sets ===
+# Split
 split <- floor(0.8 * dim(X)[1])
-X_train <- X[1:split,,]; y_train <- y[1:split,]
-X_val <- X[(split+1):dim(X)[1],,]; y_val <- y[(split+1):dim(X)[1],]
+X_train <- X[1:split,,]
+y_train <- y[1:split,]
+X_val <- X[(split+1):dim(X)[1],,]
+y_val <- y[(split+1):dim(X)[1],]
 
-# === Step 5: Build the LSTM model ===
-model <- keras_model_sequential(input_shape = c(lookback, 1)) |>
+# Model
+model <- keras_model_sequential(input_shape = c(lookback, 2)) |>
   layer_lstm(64, return_sequences = TRUE) |>
   layer_dropout(0.2) |>
   layer_lstm(32) |>
@@ -61,44 +61,28 @@ model <- keras_model_sequential(input_shape = c(lookback, 1)) |>
   layer_dense(1)
 
 model |> compile(
-  optimizer = optimizer_adam(learning_rate = 0.001),
+  optimizer = optimizer_adam(0.001),
   loss = "mse",
   metrics = list("mae")
 )
 
-cat("🚀 Training model on monthly total sales...\n")
+cat("🚀 Training 2-feature LSTM...\n")
 
-# === Step 6: Train the model ===
 history <- model |> fit(
   X_train, y_train,
   epochs = 150,
-  batch_size = 8,
+  batch_size = 16,
   validation_data = list(X_val, y_val),
   verbose = 1
 )
 
-# === Step 7: Evaluate model performance ===
-pred_train <- model |> predict(X_train)
-pred_val <- model |> predict(X_val)
+# Save everything
+save_model(model, here("models", "lstm_model_total_sales.keras"))
+saveRDS(list(
+  mean_sales = mean_sales,
+  sd_sales = sd_sales,
+  lookback = lookback
+), here("models", "scaler_total_sales.rds"))
 
-train_rmse <- sqrt(mean((inv_scale(pred_train) - inv_scale(y_train))^2))
-val_rmse <- sqrt(mean((inv_scale(pred_val) - inv_scale(y_val))^2))
-
-cat("📊 Train RMSE:", round(train_rmse, 3), "\n")
-cat("📊 Validation RMSE:", round(val_rmse, 3), "\n")
-
-# === Step 8: Save the trained model and scaler ===
-models_dir <- here("models")
-
-if (!dir.exists(models_dir)) dir.create(models_dir)
-
-model_path <- file.path(models_dir, "lstm_model_total_sales.keras")
-scaler_path <- file.path(models_dir, "scaler_total_sales.rds")
-
-model |> save_model(model_path)
-saveRDS(list(mean = meanv, sd = sdv), scaler_path)
-
-cat("✅ Model and scaler saved successfully in /models folder.\n")
-
-# === Step 9: Plot training progress (optional) ===
+cat("✅ Model saved with Month feature.\n")
 plot(history)

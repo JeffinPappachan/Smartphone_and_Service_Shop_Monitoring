@@ -1,0 +1,183 @@
+/* ==========================================================
+   GLOBAL THEME (LIGHT MODE)
+   ========================================================== */
+
+body {
+  background: #f5f7fa;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  color: #222;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.dashboard-container {
+  padding: 20px 35px;
+}
+
+/* TITLE */
+h2 {
+  color: #0d47a1;
+  font-weight: 700;
+}
+
+/* ==========================================================
+   CARDS & PANELS
+   ========================================================== */
+
+.card-rounded,
+.kpi-card,
+.filter-panel {
+  background: #ffffff;
+  padding: 18px 20px;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+  transition: background 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+  margin-bottom: 20px;
+}
+
+/* Subtle hover effect */
+.card-rounded:hover,
+.kpi-card:hover,
+.filter-panel:hover {
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.12);
+}
+
+/* KPI text */
+.kpi-card h3 {
+  font-weight: 700;
+  margin-top: 5px;
+  color: #0d47a1;
+}
+
+/* ==========================================================
+   FILTER PANEL
+   ========================================================== */
+
+.filter-panel .btn {
+  background: #0d47a1 !important;
+  border: none !important;
+  font-weight: 600;
+}
+
+.filter-panel .btn:hover {
+  background: #08306b !important;
+}
+
+/* ==========================================================
+   DARK MODE
+   ========================================================== */
+
+body.dark-mode {
+  background: #0d1117;
+  color: #e6edf3;
+}
+
+body.dark-mode h2 {
+  color: #58a6ff;
+}
+
+body.dark-mode .kpi-card,
+body.dark-mode .card-rounded,
+body.dark-mode .filter-panel {
+  background: #161b22;
+  color: #e6edf3;
+  box-shadow: 0 4px 18px rgba(255, 255, 255, 0.05);
+}
+
+body.dark-mode .kpi-card h3 {
+  color: #58a6ff;
+}
+
+/* Buttons */
+body.dark-mode .btn {
+  background: #1f6feb !important;
+  color: white !important;
+}
+
+body.dark-mode .btn:hover {
+  background: #1158c7 !important;
+}
+
+/* Form inputs */
+body.dark-mode .form-control,
+body.dark-mode .selectize-input {
+  background: #0d1117 !important;
+  color: #e6edf3 !important;
+  border: 1px solid #30363d !important;
+}
+
+body.dark-mode .selectize-dropdown {
+  background: #161b22 !important;
+  color: #e6edf3 !important;
+}
+
+/* ==========================================================
+   PLOTLY (Dark Mode Fix)
+   ========================================================== */
+
+body.dark-mode .js-plotly-plot .plotly .main-svg {
+  background: #161b22 !important;
+}
+
+body.dark-mode .js-plotly-plot .plotly text {
+  fill: #e6edf3 !important;
+}
+
+/* ==========================================================
+   DATATABLE CUSTOMIZATION
+   ========================================================== */
+
+table.dataTable {
+  width: 100% !important;
+}
+
+/* Datatable Light Mode */
+.dataTables_wrapper .dataTables_filter input {
+  border-radius: 8px;
+  padding: 4px 10px;
+}
+
+/* Dark Mode table */
+body.dark-mode table.dataTable {
+  color: #e6edf3 !important;
+}
+
+body.dark-mode table.dataTable tbody tr {
+  background: #161b22 !important;
+}
+
+body.dark-mode .dataTables_filter input {
+  background: #0d1117;
+  border: 1px solid #30363d;
+  color: #e6edf3;
+}
+
+/* Pagination */
+body.dark-mode .paginate_button {
+  color: white !important;
+}
+
+.paginate_button {
+  border-radius: 6px !important;
+}
+
+/* ==========================================================
+   RESPONSIVE TWEAKS
+   ========================================================== */
+
+@media (max-width: 992px) {
+  .dashboard-container {
+    padding: 10px 15px;
+  }
+  h2 {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 576px) {
+  .kpi-card h3 {
+    font-size: 18px;
+  }
+  .kpi-card h5 {
+    font-size: 13px;
+  }
+}
